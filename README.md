@@ -1,5 +1,6 @@
 # PROJETO ADAPTE 26
-Projeto Eng. de Software - Profª Viviane
 
-Primeiro Repositorio do PROJETO ADAPTE criado!
-Alteração direta no GitHub.
+Projeto de Engenharia de Software.
+
+O front-end e as instruções para executar o backend Flask/SQLite estão em
+[projeto-adapte/projeto-adapte](./projeto-adapte/projeto-adapte/README.md).

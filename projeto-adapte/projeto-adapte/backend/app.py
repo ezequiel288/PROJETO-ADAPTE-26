@@ -1,0 +1,76 @@
+import os
+import secrets
+from pathlib import Path
+
+from flask import Flask
+
+from backend.business.services import (
+    AuthService,
+    ClassService,
+    DashboardService,
+    EvaluationService,
+    ReportService,
+    SettingsService,
+    UserService,
+)
+from backend.data.database import Database
+from backend.data.repositories import (
+    ClassRepository,
+    EvaluationRepository,
+    SettingsRepository,
+    UserRepository,
+)
+from backend.presentation.controllers import register_controllers
+from backend.presentation.views import views
+
+
+def create_app(test_config=None):
+    app = Flask(__name__, static_folder=None)
+    app.config.update(
+        SECRET_KEY=os.environ.get("ADAPTE_SECRET_KEY") or secrets.token_hex(32),
+        DATABASE=str(Path(__file__).resolve().parent / "instance" / "adapte.sqlite3"),
+        SEED_DEMO_DATA=True,
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        MAX_CONTENT_LENGTH=1024 * 1024,
+    )
+    if test_config:
+        app.config.update(test_config)
+
+    database = Database(app.config["DATABASE"])
+    database.initialize(app.config["SEED_DEMO_DATA"])
+
+    user_repository = UserRepository(database)
+    class_repository = ClassRepository(database)
+    evaluation_repository = EvaluationRepository(database)
+    settings_repository = SettingsRepository(database)
+
+    class_service = ClassService(class_repository)
+    services = {
+        "auth": AuthService(user_repository),
+        "users": UserService(user_repository, class_repository),
+        "classes": class_service,
+        "evaluations": EvaluationService(evaluation_repository, class_service),
+        "dashboard": DashboardService(
+            user_repository, class_repository, evaluation_repository
+        ),
+        "settings": SettingsService(settings_repository),
+        "reports": ReportService(evaluation_repository, class_service),
+    }
+
+    app.extensions["adapte_database"] = database
+    app.extensions["adapte_services"] = services
+    app.register_blueprint(views)
+    register_controllers(app)
+    return app
+
+
+app = create_app()
+
+
+if __name__ == "__main__":
+    app.run(
+        host=os.environ.get("ADAPTE_HOST", "0.0.0.0"),
+        port=int(os.environ.get("ADAPTE_PORT", "5000")),
+        debug=os.environ.get("ADAPTE_DEBUG") == "1",
+    )

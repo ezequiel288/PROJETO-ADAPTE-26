@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório da avaliação | Projeto Adapte</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+    :root{--green:#398b52;--dark:#205c36;--mint:#eaf4e9;--bg:#f6f8f5;--ink:#202c24;--muted:#758078;--line:#e8eee7;--white:#fff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
+    a{text-decoration:none;color:inherit}
+    .topbar{height:76px;background:var(--white);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4.5%}
+    .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+    .brand-mark{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:var(--mint);font-size:23px}
+    .green{color:var(--green)}
+    .top-actions{display:flex;align-items:center;gap:14px}
+    .user-mini{font-size:13px;font-weight:700}
+    .app{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 76px)}
+    .sidebar{background:var(--white);border-right:1px solid var(--line);padding:26px 16px}
+    .side-label{font-size:10px;letter-spacing:1.5px;font-weight:800;color:var(--muted);padding:12px}
+    .nav-link{display:block;padding:12px 14px;border-radius:10px;color:var(--muted);font-size:13px;font-weight:600}
+    .nav-link.active{background:var(--mint);color:var(--dark)}
+    .main{width:100%;max-width:1200px;margin:0 auto;padding:34px 4.5%}
+    .welcome{margin-bottom:24px}
+    .eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--green);font-weight:800}
+    h1{font-size:28px;margin:8px 0}
+    .welcome p,.report-meta,.report-label{color:var(--muted);font-size:13px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 3px 15px rgba(30,55,35,.025)}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+    .section-head h2{font-size:17px}
+    .btn{border:0;border-radius:9px;padding:12px 17px;background:var(--green);color:white;font-size:12px;font-weight:800;cursor:pointer}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse}
+    th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.8px;padding:12px 10px;border-bottom:1px solid var(--line)}
+    td{padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}
+    .report-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+    .report-label{display:block;margin-bottom:5px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}
+    .report-value{font-size:13px;font-weight:600}
+    .bmi-reference{margin:0 0 16px;line-height:1.6}
+    .nav-link[hidden]{display:none}
+    .bmi-status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800;white-space:nowrap}
+    .bmi-status.healthy{background:#e8f4e8;color:#327847}
+    .bmi-status.attention{background:#fff2df;color:#a86b19}
+    .bmi-status.performance{background:#eaf1fb;color:#4778ae}
+    .bmi-status.unclassified{background:#eef1ef;color:#68756b}
+    .observations{grid-column:1/-1}
+    .footer{padding:20px 4.5%;color:var(--muted);font-size:10px}
+    @media(max-width:700px){.app{display:block}.sidebar{padding:10px;display:flex;gap:8px;overflow-x:auto}.side-label{display:none}.nav-link{white-space:nowrap}.main{padding:24px 16px}.section-head{align-items:flex-start;flex-direction:column}.report-details{grid-template-columns:1fr}}
+    @media print{body{background:#fff;color:#111}.topbar,.sidebar,.welcome,.student-report-actions,.footer{display:none!important}.app{display:block;min-height:0}.main{max-width:none;padding:0}.card{border:0;box-shadow:none;padding:0}.report-meta,.report-value{color:#111}th,td{border-color:#bbb}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" id="reportBrandLink" href="aluno.html"><span class="brand-mark">🦎</span><span>projeto<span class="green">adapte</span></span></a>
+    <div class="top-actions"><span class="user-mini" id="reportAreaLabel">Área do aluno</span></div>
+  </header>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="side-label">MENU PRINCIPAL</div>
+      <a class="nav-link" href="aluno.html">Visão geral</a>
+      <a class="nav-link active" href="aluno-avaliacoes.html">Minhas avaliações</a>
+      <a class="nav-link" href="aluno-historico.html">Meu histórico</a>
+      <a class="nav-link" id="teacherReportsNav" href="relatorios.html" hidden>← Voltar aos relatórios</a>
+    </aside>
+    <main class="main">
+      <div class="welcome">
+        <div class="eyebrow">ALUNO • PROJETO ADAPTE</div>
+        <h1>Relatório da avaliação</h1>
+        <p id="studentReportMeta">Carregando os dados da avaliação...</p>
+      </div>
+      <section class="card" id="studentEvaluationReport">
+        <div class="section-head">
+          <div>
+            <h2 id="studentReportTitle">Relatório da avaliação</h2>
+            <p class="report-meta">Resultados registrados pelo professor</p>
+          </div>
+          <div class="student-report-actions">
+            <button class="btn" id="publishStudentReportButton" type="button" hidden>Enviar ao aluno</button>
+            <button class="btn" id="generateStudentReportPdfButton" type="button">Visualizar / salvar PDF</button>
+          </div>
+        </div>
+        <div class="report-details">
+          <div><span class="report-label">Aluno</span><span class="report-value" id="studentReportStudent">—</span></div>
+          <div><span class="report-label">Professor responsável</span><span class="report-value" id="studentReportTeacher">—</span></div>
+          <div><span class="report-label">Turma</span><span class="report-value" id="studentReportClass">—</span></div>
+          <div><span class="report-label">Data</span><span class="report-value" id="studentReportDate">—</span></div>
+          <div><span class="report-label">Idade na avaliação</span><span class="report-value" id="studentReportAge">—</span></div>
+          <div><span class="report-label">Status da avaliação</span><span class="report-value" id="studentReportStatus">—</span></div>
+          <div><span class="report-label">Quantidade de indicadores</span><span class="report-value" id="studentReportCount">—</span></div>
+          <div><span class="report-label">Resultado geral</span><span class="report-value" id="studentReportOverall">—</span></div>
+          <div><span class="report-label">Classificação pelo IMC</span><span class="report-value" id="studentReportBmi">—</span></div>
+          <div class="observations"><span class="report-label">Observações do avaliador</span><span class="report-value" id="studentReportObservations">—</span></div>
+        </div>
+        <p class="report-meta bmi-reference">
+          O resultado geral considera somente os indicadores classificáveis: se algum estiver em risco, o resumo geral também fica em risco. IMC = peso/altura²; cintura é avaliada pela RCE. Algumas faixas são aproximadas e não representam diagnóstico clínico. Salto e agilidade são testes de desempenho. Consulte um profissional para interpretar os resultados.
+        </p>
+        <div class="table-wrap">
+          <table id="studentReportTable">
+            <thead><tr><th>INDICADOR AVALIADO</th><th>RESULTADO</th><th>UNIDADE</th><th>CLASSIFICAÇÃO</th></tr></thead>
+            <tbody><tr><td colspan="4">Carregando...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <footer class="footer">© 2026 Projeto Adapte • Adapte-se. Evolua.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

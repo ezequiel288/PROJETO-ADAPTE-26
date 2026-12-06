@@ -12,7 +12,66 @@
 <body>
 <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">🦎</span><span>projeto<span class="green">adapte</span></span></a><div class="top-actions"><span class="user-mini"><span class="avatar">AD</span><div><strong>Administrador</strong><small>Administrador</small></div></span></div></header>
 <div class="app"><aside class="sidebar"><div class="side-label">MENU PRINCIPAL</div><a class="nav-link" href="admin.html"><span>⌂</span>Visão geral</a><a class="nav-link active" href="usuarios.html"><span>♙</span>Usuários</a><a class="nav-link" href="configuracoes.html"><span>⚙</span>Configurações</a><div class="side-bottom"><a class="nav-link" href="index.html">↩ Voltar ao início</a></div></aside>
-<main class="main"><div class="welcome"><div><div class="eyebrow">ADMINISTRADOR • PROJETO ADAPTE</div><h1>Gerenciar usuários</h1><p>Consulte os perfis cadastrados na plataforma.</p></div></div><div class="card"><div class="section-head"><h2>Usuários da plataforma</h2><button class="btn" onclick="alert('Cadastro de usuários será integrado ao backend.')">＋ Novo usuário</button></div><div class="field" style="max-width:340px;margin-bottom:18px"><label>BUSCAR USUÁRIO</label><input id="userSearch" placeholder="Nome, e-mail ou perfil..."></div><div class="table-wrap"><table id="usersTable"><thead><tr><th>NOME</th><th>E-MAIL</th><th>PERFIL</th><th>STATUS</th><th>AÇÃO</th></tr></thead><tbody><tr><td>Camila Souza</td><td>camila@exemplo.com</td><td>Aluno</td><td><span class="status">Ativo</span></td><td><a class="green" href="#">Visualizar</a></td></tr><tr><td>Mariana Lima</td><td>mariana@exemplo.com</td><td>Professor</td><td><span class="status">Ativo</span></td><td><a class="green" href="#">Visualizar</a></td></tr><tr><td>Rafael Alves</td><td>rafael@exemplo.com</td><td>Aluno</td><td><span class="status pending">Pendente</span></td><td><a class="green" href="#">Visualizar</a></td></tr><tr><td>João Pereira</td><td>joao@exemplo.com</td><td>Administrador</td><td><span class="status">Ativo</span></td><td><a class="green" href="#">Visualizar</a></td></tr></tbody></table></div></div></main></div>
+<main class="main">
+  <div class="welcome"><div><div class="eyebrow">ADMINISTRADOR • PROJETO ADAPTE</div><h1>Gerenciar usuários</h1><p>Consulte os perfis cadastrados na plataforma.</p></div></div>
+  <div class="card">
+    <div class="section-head"><h2>Usuários da plataforma</h2><button id="newUserButton" class="btn" type="button">＋ Novo usuário</button></div>
+    <div class="field" style="max-width:340px;margin-bottom:18px"><label for="userSearch">BUSCAR USUÁRIO</label><input id="userSearch" placeholder="Nome, e-mail ou perfil..."></div>
+    <div class="table-wrap">
+      <table id="usersTable">
+        <thead><tr><th>NOME</th><th>E-MAIL</th><th>PERFIL</th><th>STATUS</th><th>NASCIMENTO</th><th>IDADE</th><th>SEXO</th><th>MATRÍCULA</th><th>TURMAS</th><th>AÇÕES</th></tr></thead>
+        <tbody>
+          <tr><td>Camila Souza</td><td>camila@exemplo.com</td><td>Aluno</td><td><span class="status">Ativo</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Mariana Lima</td><td>mariana@exemplo.com</td><td>Professor</td><td><span class="status">Ativo</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Rafael Alves</td><td>rafael@exemplo.com</td><td>Aluno</td><td><span class="status pending">Pendente</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>João Pereira</td><td>joao@exemplo.com</td><td>Administrador</td><td><span class="status">Ativo</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main></div>
+<dialog id="userDialog" aria-labelledby="userDialogTitle" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;border:0;border-radius:15px;padding:0;width:min(720px,calc(100% - 32px));max-width:720px;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 12px 35px rgba(28,60,35,.18)">
+  <form id="userDialogForm" class="card" style="border:0;box-shadow:none">
+    <div class="section-head"><h2 id="userDialogTitle">Cadastrar usuário</h2></div>
+    <div class="form-grid">
+      <div class="field"><label for="userNameInput">NOME COMPLETO</label><input id="userNameInput" maxlength="120" required></div>
+      <div class="field"><label for="userEmailInput">E-MAIL</label><input id="userEmailInput" type="email" maxlength="254" required></div>
+      <div class="field" id="userRoleField">
+        <label for="userRoleInput">PERFIL</label>
+        <select id="userRoleInput" required>
+          <option value="student">Aluno</option>
+          <option value="teacher">Professor</option>
+          <option value="admin">Administrador</option>
+        </select>
+      </div>
+      <div class="field" id="userPasswordField">
+        <label for="userPasswordInput">SENHA INICIAL</label>
+        <input id="userPasswordInput" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+        <small style="font-size:11px;color:var(--muted)">Ao editar, deixe vazio para manter a senha atual.</small>
+      </div>
+      <div class="field" id="userRegistrationField"><label for="userRegistrationInput">MATRÍCULA</label><input id="userRegistrationInput" maxlength="100"></div>
+      <div class="field" id="userClassesField">
+        <label for="userClassIdsInput">TURMAS</label>
+        <select id="userClassIdsInput" multiple size="4"></select>
+        <small>Selecione uma ou mais turmas; este campo é opcional.</small>
+      </div>
+      <div class="field" id="userBirthDateField"><label for="userBirthDateInput">DATA DE NASCIMENTO</label><input id="userBirthDateInput" type="date" required></div>
+      <div class="field" id="userProespSexField">
+        <label for="userProespSexInput">SEXO DE REFERÊNCIA PROESP</label>
+        <select id="userProespSexInput" required>
+          <option value="">Selecione</option>
+          <option value="female">Feminino</option>
+          <option value="male">Masculino</option>
+        </select>
+      </div>
+    </div>
+    <p class="notice" style="margin-top:16px">A idade é calculada pela data de nascimento. O sexo de referência é usado nas classificações PROESP.</p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px">
+      <button id="cancelUserDialogButton" class="btn light" type="button">Cancelar</button>
+      <button class="btn" type="submit">Salvar</button>
+    </div>
+  </form>
+</dialog>
 <footer class="footer"><span>© 2026 Projeto Adapte</span><span>Adapte-se. Evolua.</span></footer>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{

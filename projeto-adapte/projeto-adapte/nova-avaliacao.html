@@ -7,19 +7,165 @@
 .footer{padding:20px 4.5%;color:#98a198;font-size:10px;display:flex;justify-content:space-between}.mobile-menu{display:none}
 @media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.app{grid-template-columns:210px 1fr}.quick-grid{grid-template-columns:1fr}.main{padding:28px 3%}}
 @media(max-width:700px){.topbar{height:66px;padding:0 17px}.user-mini>div:last-child{display:none}.app{display:block}.sidebar{position:sticky;top:66px;z-index:8;flex-direction:row;overflow-x:auto;padding:9px;background:#fff;border-bottom:1px solid var(--line);border-right:0}.side-label,.side-bottom{display:none}.nav-link{white-space:nowrap;padding:10px 12px;font-size:11px}.main{padding:25px 17px}.welcome{flex-direction:column}.welcome h1{font-size:25px}.stats{gap:10px}.card{padding:15px}.stat-value{font-size:23px}.two-col,.page-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.login-page{grid-template-columns:1fr}.login-side{min-height:270px;padding:30px}.login-side h1{font-size:38px}.login-form{padding:40px 25px}.footer{padding:18px;gap:10px;flex-wrap:wrap}}
+.bmi-preview{margin-top:14px;padding:12px;border-radius:10px;background:var(--mint);color:var(--dark);font-size:12px;line-height:1.6}
+.evaluation-group{border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.evaluation-group legend{padding:0 7px;font-size:13px;font-weight:800;color:var(--dark)}
+.assessment-feedback{display:block;min-height:15px;color:var(--muted);font-size:11px;line-height:1.4}.assessment-feedback:empty{display:none}.assessment-feedback.pending{font-weight:500}.assessment-feedback.healthy,.assessment-feedback.attention,.assessment-overall-result.healthy,.assessment-overall-result.attention{display:inline-flex;align-items:center;width:fit-content;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800}.assessment-feedback.healthy,.assessment-overall-result.healthy{background:#e8f4e8;color:#327847}.assessment-feedback.attention,.assessment-overall-result.attention{background:#fff0eb;color:#a63d2b}.assessment-overall{grid-column:1/-1;display:grid;gap:7px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#f7faf6}.assessment-overall>strong{font-size:12px}.assessment-overall>small{color:var(--muted);font-size:10px}
 
 </style></head>
 <body>
 <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">🦎</span><span>projeto<span class="green">adapte</span></span></a><div class="top-actions"><span class="user-mini"><span class="avatar">P</span><div><strong>Prof. Mariana</strong><small>Professor</small></div></span></div></header>
 <div class="app"><aside class="sidebar"><div class="side-label">MENU PRINCIPAL</div><a class="nav-link" href="professor.html"><span>⌂</span>Visão geral</a><a class="nav-link" href="turmas.html"><span>▦</span>Minhas turmas</a><a class="nav-link active" href="nova-avaliacao.html"><span>＋</span>Nova avaliação</a><a class="nav-link" href="relatorios.html"><span>▤</span>Relatórios</a><div class="side-bottom"><a class="nav-link" href="index.html">↩ Voltar ao início</a></div></aside>
-<main class="main"><div class="welcome"><div><div class="eyebrow">PROFESSOR • PROJETO ADAPTE</div><h1>Nova avaliação</h1><p>Preencha os dados para registrar uma avaliação de um aluno.</p></div></div><div class="card"><div class="section-head"><h2>Registrar avaliação física</h2><span class="status info">Formulário demonstrativo</span></div><form id="evaluationForm" class="form-grid"><div class="field"><label>TURMA</label><select required><option value="">Selecione uma turma</option><option>2º ano A</option><option>2º ano B</option><option>1º ano A</option><option>3º ano A</option></select></div><div class="field"><label>ALUNO</label><select required><option value="">Selecione um aluno</option><option>Lucas Santos</option><option>Ana Oliveira</option><option>Pedro Costa</option></select></div><div class="field"><label>TIPO DE AVALIAÇÃO</label><select required><option value="">Selecione</option><option>Flexibilidade</option><option>Resistência</option><option>Agilidade</option><option>Composição corporal</option><option>Força</option></select></div><div class="field"><label>DATA DA AVALIAÇÃO</label><input type="date" required></div><div class="field"><label>RESULTADO / MEDIDA</label><input required placeholder="Informe o resultado"></div><div class="field"><label>UNIDADE</label><select><option>Selecione</option><option>cm</option><option>kg</option><option>segundos</option><option>repetições</option><option>metros</option></select></div><div class="field full"><label>OBSERVAÇÕES</label><input placeholder="Observações adicionais (opcional)"></div><div class="field full"><button class="btn" type="submit">Salvar avaliação →</button></div></form></div><div class="notice" style="margin-top:16px">ℹ️ Os dados deste protótipo não são enviados a um banco de dados. A integração e as regras de classificação devem ser implementadas no backend.</div></main></div>
+<main class="main">
+  <div class="welcome">
+    <div>
+      <div class="eyebrow">PROFESSOR • PROJETO ADAPTE</div>
+      <h1>Nova avaliação</h1>
+      <p>Registre a composição corporal, os testes e os indicadores do aluno.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="section-head">
+      <h2>Registrar avaliação física</h2>
+      <span class="status info">Composição corporal e PROESP-BR</span>
+    </div>
+    <div class="notice evaluation-type-notice">
+      O tipo é identificado automaticamente pelo indicador preenchido (como Peso ou Flexibilidade); não é necessário selecionar um tipo separado.
+    </div>
+    <form id="evaluationForm" class="form-grid">
+      <div class="field">
+        <label for="evaluationClass">TURMA</label>
+        <select id="evaluationClass" name="class_id" required>
+          <option value="">Selecione uma turma</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="evaluationStudent">ALUNO</label>
+        <select id="evaluationStudent" name="student_id" required>
+          <option value="">Selecione um aluno</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="evaluationDate">DATA DA AVALIAÇÃO</label>
+        <input id="evaluationDate" name="evaluation_date" type="date" required>
+      </div>
+
+      <fieldset class="evaluation-group">
+        <legend>Composição Corporal</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="weight">Peso (kg)</label>
+            <input id="weight" type="number" min="0" step="any" data-measurement="Peso" data-unit="kg" placeholder="ex: 65.4">
+          </div>
+          <div class="field">
+            <label for="height">Altura (cm)</label>
+            <input id="height" type="number" min="0" step="any" data-measurement="Altura" data-unit="cm" placeholder="ex: 170">
+          </div>
+          <div class="field">
+            <label for="bodyFat">Gordura Corporal (%)</label>
+            <input id="bodyFat" type="number" min="0" step="any" data-measurement="Gordura Corporal" data-unit="%" placeholder="ex: 18.4">
+          </div>
+          <div class="field">
+            <label for="muscleMass">Massa Muscular (kg)</label>
+            <input id="muscleMass" type="number" min="0" step="any" data-measurement="Massa Muscular" data-unit="kg" placeholder="ex: 35.2">
+          </div>
+          <div class="field">
+            <label for="abdominalGirth">Circunferência Abdominal (cm)</label>
+            <input id="abdominalGirth" type="number" min="0" step="any" data-measurement="Circunferência Abdominal" data-unit="cm" placeholder="ex: 78">
+          </div>
+        </div>
+        <p class="bmi-preview" id="bmiPreview" aria-live="polite">
+          Informe peso, altura e selecione o aluno para calcular o IMC e a classificação etária.
+        </p>
+      </fieldset>
+
+      <fieldset class="evaluation-group">
+        <legend>Testes PROESP-BR</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="flexibility">Flexibilidade — Sentar e Alcançar (cm)</label>
+            <input id="flexibility" type="number" min="0" step="any" data-measurement="Flexibilidade — Sentar e Alcançar" data-unit="cm" placeholder="ex: 28">
+          </div>
+          <div class="field">
+            <label for="abdominalEndurance">Resistência Abdominal (rep/min)</label>
+            <input id="abdominalEndurance" type="number" min="0" step="any" data-measurement="Resistência Abdominal" data-unit="rep/min" placeholder="ex: 22">
+          </div>
+          <div class="field">
+            <label for="horizontalJump">Salto Horizontal (Força MMII) (cm)</label>
+            <input id="horizontalJump" type="number" min="0" step="any" data-measurement="Salto Horizontal (Força MMII)" data-unit="cm" placeholder="ex: 145">
+          </div>
+          <div class="field">
+            <label for="medicineBall">Arremesso Medicine Ball 2kg (m)</label>
+            <input id="medicineBall" type="number" min="0" step="any" data-measurement="Arremesso Medicine Ball 2kg" data-unit="m" placeholder="ex: 3.5">
+          </div>
+          <div class="field">
+            <label for="agility">Agilidade — Teste do Quadrado (s)</label>
+            <input id="agility" type="number" min="0" step="any" data-measurement="Agilidade — Teste do Quadrado" data-unit="s" placeholder="ex: 5.4">
+          </div>
+          <div class="field">
+            <label for="sixMinuteRun">Corrida/Caminhada 6 min (m)</label>
+            <input id="sixMinuteRun" type="number" min="0" step="any" data-measurement="Corrida/Caminhada 6 min" data-unit="m" placeholder="ex: 900">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="evaluation-group">
+        <legend>Saúde Cardiovascular</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="restingHeartRate">FC de Repouso (bpm)</label>
+            <input id="restingHeartRate" type="number" min="0" step="any" data-measurement="FC de Repouso" data-unit="bpm" placeholder="ex: 72">
+          </div>
+          <div class="field">
+            <label for="systolicPressure">Pressão Arterial Sistólica (mmHg)</label>
+            <input id="systolicPressure" type="number" min="0" step="any" data-measurement="Pressão Arterial Sistólica" data-unit="mmHg" placeholder="ex: 120">
+          </div>
+          <div class="field">
+            <label for="diastolicPressure">Pressão Arterial Diastólica (mmHg)</label>
+            <input id="diastolicPressure" type="number" min="0" step="any" data-measurement="Pressão Arterial Diastólica" data-unit="mmHg" placeholder="ex: 80">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="evaluation-group">
+        <legend>Aptidão Física Clínica</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="handGrip">Força de Preensão Manual (kg)</label>
+            <input id="handGrip" type="number" min="0" step="any" data-measurement="Força de Preensão Manual" data-unit="kg" placeholder="ex: 38">
+          </div>
+          <div class="field">
+            <label for="vo2Max">VO₂Máx estimado (ml/kg/min)</label>
+            <input id="vo2Max" type="number" min="0" step="any" data-measurement="VO₂Máx estimado" data-unit="ml/kg/min" placeholder="ex: 42">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="assessment-overall" aria-live="polite">
+        <strong>Resultado geral provisório</strong>
+        <span class="assessment-overall-result" id="liveOverallAssessment">Aguardando dados classificáveis.</span>
+        <small>Resumo automático dos resultados com classificação disponível; será atualizado conforme os valores forem preenchidos.</small>
+      </div>
+
+      <div class="field full">
+        <label for="evaluationObservations">Observações do Avaliador — Notas gerais</label>
+        <textarea id="evaluationObservations" name="observations" maxlength="2000" rows="4" placeholder="Observações, recomendações, evolução do aluno..."></textarea>
+      </div>
+      <div class="field full">
+        <button class="btn" type="submit">Salvar avaliação →</button>
+      </div>
+    </form>
+  </div>
+  <div class="notice" id="evaluationInfoNotice" style="margin-top:16px">
+    ℹ️ Cada indicador recebe uma classificação em tempo real. O resultado geral provisório fica em risco se algum indicador classificável estiver em risco; caso contrário, fica saudável quando houver resultados classificáveis. Peso e altura geram o IMC; cintura e altura geram a RCE. Algumas faixas são aproximadas e não representam diagnóstico clínico.
+  </div>
+</main>
+</div>
 <footer class="footer"><span>© 2026 Projeto Adapte</span><span>Adapte-se. Evolua.</span></footer>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
  const login=document.getElementById('loginForm');
  if(login) login.addEventListener('submit',e=>{e.preventDefault();alert('Este é um protótipo. Use um dos botões de perfil para navegar.');});
- const evalForm=document.getElementById('evaluationForm');
- if(evalForm) evalForm.addEventListener('submit',e=>{e.preventDefault();alert('Avaliação demonstrativa preenchida! Para salvar de verdade, será necessário conectar um backend e banco de dados.');evalForm.reset();});
  const settings=document.getElementById('settingsForm');
  if(settings) settings.addEventListener('submit',e=>{e.preventDefault();alert('Configurações demonstrativas. A persistência será implementada no backend.');});
  const search=document.getElementById('userSearch');

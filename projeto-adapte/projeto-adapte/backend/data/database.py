@@ -41,6 +41,8 @@ class Database:
                     status TEXT NOT NULL DEFAULT 'active'
                         CHECK (status IN ('active', 'inactive')),
                     registration TEXT,
+                    birth_date TEXT,
+                    proesp_sex TEXT CHECK (proesp_sex IN ('male', 'female')),
                     created_at TEXT NOT NULL
                 );
                 CREATE TABLE IF NOT EXISTS school_classes (
@@ -63,6 +65,8 @@ class Database:
                     student_id TEXT NOT NULL REFERENCES users(id),
                     teacher_id TEXT NOT NULL REFERENCES users(id),
                     class_id TEXT NOT NULL REFERENCES school_classes(id),
+                    assessment_id TEXT,
+                    measurement_order INTEGER,
                     evaluation_type TEXT NOT NULL,
                     evaluation_date TEXT NOT NULL,
                     result REAL NOT NULL CHECK (result >= 0),
@@ -82,6 +86,29 @@ class Database:
                     ON evaluations(class_id, evaluation_date DESC);
                 """
             )
+            user_columns = {
+                row["name"] for row in connection.execute("PRAGMA table_info(users)")
+            }
+            if "birth_date" not in user_columns:
+                connection.execute("ALTER TABLE users ADD COLUMN birth_date TEXT")
+            if "proesp_sex" not in user_columns:
+                connection.execute("ALTER TABLE users ADD COLUMN proesp_sex TEXT")
+            evaluation_columns = {
+                row["name"]
+                for row in connection.execute("PRAGMA table_info(evaluations)")
+            }
+            if "assessment_id" not in evaluation_columns:
+                connection.execute(
+                    "ALTER TABLE evaluations ADD COLUMN assessment_id TEXT"
+                )
+            if "measurement_order" not in evaluation_columns:
+                connection.execute(
+                    "ALTER TABLE evaluations ADD COLUMN measurement_order INTEGER"
+                )
+            connection.execute(
+                """CREATE INDEX IF NOT EXISTS idx_evaluations_assessment
+                   ON evaluations(assessment_id)"""
+            )
             has_users = connection.execute(
                 "SELECT 1 FROM users LIMIT 1"
             ).fetchone()
@@ -89,6 +116,56 @@ class Database:
                 self._seed(connection)
             if seed_demo_data:
                 self._ensure_demo_student(connection)
+                self._ensure_demo_student_birth_dates(connection)
+            self._migrate_assessment_ids(connection)
+
+    @staticmethod
+    def _migrate_assessment_ids(connection):
+        rows = connection.execute(
+            """SELECT id, student_id, teacher_id, class_id, evaluation_date,
+                      observations, status, created_at, assessment_id
+               FROM evaluations
+               WHERE assessment_id IS NULL OR assessment_id = ''"""
+               " ORDER BY created_at, id"
+        ).fetchall()
+        groups = {}
+        for row in rows:
+            key = (
+                row["student_id"],
+                row["teacher_id"],
+                row["class_id"],
+                row["evaluation_date"],
+                row["observations"],
+                row["status"],
+                row["created_at"],
+            )
+            groups.setdefault(key, []).append(row["id"])
+
+        for evaluation_ids in groups.values():
+            assessment_id = (
+                evaluation_ids[0]
+                if len(evaluation_ids) == 1
+                else str(uuid.uuid4())
+            )
+            connection.executemany(
+                "UPDATE evaluations SET assessment_id = ? WHERE id = ?",
+                [(assessment_id, evaluation_id) for evaluation_id in evaluation_ids],
+            )
+
+        unordered = connection.execute(
+            """SELECT id, assessment_id FROM evaluations
+               WHERE measurement_order IS NULL
+               ORDER BY assessment_id, created_at, id"""
+        ).fetchall()
+        positions = {}
+        for row in unordered:
+            assessment_id = row["assessment_id"] or row["id"]
+            position = positions.get(assessment_id, 0)
+            connection.execute(
+                "UPDATE evaluations SET measurement_order = ? WHERE id = ?",
+                (position, row["id"]),
+            )
+            positions[assessment_id] = position + 1
 
     @staticmethod
     def _ensure_demo_student(connection):
@@ -125,6 +202,22 @@ class Database:
                    VALUES (?, ?)""",
                 (class_row["id"], student_id),
             )
+
+    @staticmethod
+    def _ensure_demo_student_birth_dates(connection):
+        # Fictitious dates approximate the demo students' 2026 school years.
+        birth_dates = {
+            "aluno@exemplo.com": "2018-04-15",
+            "lucas@exemplo.com": "2018-09-10",
+            "ana@exemplo.com": "2018-02-20",
+            "pedro@exemplo.com": "2019-07-12",
+        }
+        connection.executemany(
+            """UPDATE users SET birth_date = ?
+               WHERE email = ? COLLATE NOCASE
+               AND role = 'student' AND birth_date IS NULL""",
+            [(birth_date, email) for email, birth_date in birth_dates.items()],
+        )
 
     @staticmethod
     def _seed(connection):

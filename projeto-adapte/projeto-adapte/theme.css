@@ -1,0 +1,454 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --green: #79cf8b;
+  --dark: #b2e0ba;
+  --mint: #20392a;
+  --bg: #111813;
+  --ink: #e7eee8;
+  --muted: #a7b3a9;
+  --line: #303b33;
+  --white: #1a221c;
+  --orange: #f0bb72;
+  --blue: #8eb8ed;
+  --shadow: 0 12px 35px rgba(0, 0, 0, .28);
+}
+
+.bmi-status,
+.assessment-feedback.healthy,
+.assessment-feedback.attention,
+.assessment-overall-result.healthy,
+.assessment-overall-result.attention,
+.report-value.healthy,
+.report-value.attention {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.bmi-status.healthy,
+.assessment-feedback.healthy,
+.assessment-overall-result.healthy,
+.report-value.healthy {
+  background: #e8f4e8;
+  color: #327847;
+}
+
+.bmi-status.attention,
+.assessment-feedback.attention,
+.assessment-overall-result.attention,
+.report-value.attention {
+  background: #fff0eb;
+  color: #a63d2b;
+}
+
+.assessment-feedback {
+  min-height: 15px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.assessment-feedback:empty {
+  display: none;
+}
+
+.assessment-feedback.pending {
+  font-weight: 500;
+}
+
+.assessment-overall {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f7faf6;
+}
+
+.assessment-overall > strong {
+  font-size: 12px;
+}
+
+.assessment-overall > small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+:root[data-theme="dark"] body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .nav-link {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .sidebar,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .login-page,
+:root[data-theme="dark"] .login-form,
+:root[data-theme="dark"] .btn.light,
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select {
+  background-color: var(--white) !important;
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] .sidebar,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .welcome p,
+:root[data-theme="dark"] .stat-top,
+:root[data-theme="dark"] .stat-note,
+:root[data-theme="dark"] .user-mini small,
+:root[data-theme="dark"] .person small,
+:root[data-theme="dark"] .quick small,
+:root[data-theme="dark"] .bar-group small,
+:root[data-theme="dark"] .login-form > p,
+:root[data-theme="dark"] .login-note,
+:root[data-theme="dark"] .footer,
+:root[data-theme="dark"] .side-label,
+:root[data-theme="dark"] .field label,
+:root[data-theme="dark"] th {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] td,
+:root[data-theme="dark"] th {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .avatar,
+:root[data-theme="dark"] .stat-icon,
+:root[data-theme="dark"] .quick-icon,
+:root[data-theme="dark"] .role-pills span {
+  background-color: #263c2d;
+  color: #b9e8c1;
+}
+
+:root[data-theme="dark"] .notice {
+  background-color: #1d3023;
+  color: #c1dec5;
+}
+
+:root[data-theme="dark"] .status {
+  background-color: #20392a;
+  color: #b9e8c1;
+}
+
+:root[data-theme="dark"] .status.pending {
+  background-color: #48351f;
+  color: #ffd69e;
+}
+
+:root[data-theme="dark"] .status.info {
+  background-color: #23364b;
+  color: #b8d5fa;
+}
+
+:root[data-theme="dark"] .progress {
+  background-color: var(--line);
+}
+
+:root[data-theme="dark"] .bar {
+  background-color: #497b50;
+}
+
+:root[data-theme="dark"] .bar.current {
+  background-color: var(--green);
+}
+
+:root[data-theme="dark"] .btn:not(.light) {
+  background-color: #287b40;
+  color: #fff;
+}
+
+:root[data-theme="dark"] .btn:not(.light):hover {
+  background-color: #216434;
+}
+
+:root[data-theme="dark"] .btn.light {
+  color: var(--dark);
+}
+
+:root[data-theme="dark"] .field input::placeholder {
+  color: #94a197;
+}
+
+:root[data-theme="dark"] .bmi-status.healthy,
+:root[data-theme="dark"] .assessment-feedback.healthy,
+:root[data-theme="dark"] .assessment-overall-result.healthy,
+:root[data-theme="dark"] .report-value.healthy {
+  background: #20392a;
+  color: #b9e8c1;
+}
+
+:root[data-theme="dark"] .bmi-status.attention,
+:root[data-theme="dark"] .assessment-feedback.attention,
+:root[data-theme="dark"] .assessment-overall-result.attention,
+:root[data-theme="dark"] .report-value.attention {
+  background: #483024;
+  color: #ffc0aa;
+}
+
+:root[data-theme="dark"] .assessment-overall {
+  border-color: var(--line);
+  background: #18221b;
+}
+
+:root[data-theme="dark"] body > section[style*="#f4f8f1"] {
+  background: linear-gradient(120deg, #18241b, #1d3022) !important;
+}
+
+:root[data-theme="dark"] body > section p {
+  color: var(--muted) !important;
+}
+
+.theme-toggle {
+  flex: 0 0 auto;
+  border: 1px solid #cfe0ce;
+  border-radius: 999px;
+  padding: 11px 15px;
+  background: #fff;
+  color: #205c36;
+  box-shadow: 0 4px 16px rgba(20, 45, 25, .18);
+  font: 700 12px 'DM Sans', sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid #efa653;
+  outline-offset: 3px;
+}
+
+.login-submit-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.login-form .login-submit-row .btn {
+  flex: 1;
+  width: auto;
+  margin-top: 0;
+}
+
+.login-submit-row .theme-toggle {
+  padding: 11px 12px;
+}
+
+.password-input-wrap {
+  display: flex;
+  width: 100%;
+}
+
+.password-input-wrap input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  border-radius: 9px 0 0 9px;
+}
+
+.password-visibility-toggle {
+  flex: 0 0 auto;
+  border: 1px solid #e8eee7;
+  border-left: 0;
+  border-radius: 0 9px 9px 0;
+  padding: 0 12px;
+  background: #fff;
+  color: #205c36;
+  font: 700 11px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.password-visibility-toggle:focus-visible {
+  outline: 3px solid #efa653;
+  outline-offset: 2px;
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  border-color: #405447;
+  background: #26352b;
+  color: #d7eddb;
+}
+
+:root[data-theme="dark"] .password-visibility-toggle {
+  border-color: var(--line);
+  background: var(--white);
+  color: var(--dark);
+}
+
+.help-entry {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.help-reference a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--dark);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.help-intro,
+.help-closing {
+  margin: 18px 0;
+}
+
+.help-intro h2,
+.help-closing h2 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.help-intro p,
+.help-closing p,
+.help-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.help-card .stat-icon {
+  margin-bottom: 14px;
+}
+
+.help-card h2 {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.help-card p + p {
+  margin-top: 10px;
+}
+
+.evaluation-group {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.evaluation-type-notice {
+  margin-bottom: 16px;
+}
+
+.evaluation-group legend {
+  padding: 0 8px;
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.evaluation-group .form-grid {
+  margin-top: 6px;
+}
+
+.field textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  resize: vertical;
+}
+
+.field textarea:focus {
+  border-color: var(--green);
+  outline: none;
+}
+
+:root[data-theme="dark"] .field textarea {
+  background: var(--white);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .field textarea::placeholder {
+  color: #94a197;
+}
+
+.report-details-card {
+  width: 100%;
+  max-width: 1500px;
+  margin: 20px auto 0;
+}
+
+#reportTable td {
+  white-space: normal;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .topbar,
+  .sidebar,
+  .footer,
+  .welcome,
+  .two-col,
+  .theme-toggle,
+  #generateReportPdfButton {
+    display: none !important;
+  }
+
+  .app {
+    display: block;
+    min-height: 0;
+  }
+
+  .main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-details-card {
+    width: 100%;
+    max-width: none;
+    margin: 12px 0 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  #reportTable {
+    white-space: normal;
+  }
+
+  #reportTable thead {
+    display: table-header-group;
+  }
+
+  #reportTable tr {
+    break-inside: avoid;
+  }
+}

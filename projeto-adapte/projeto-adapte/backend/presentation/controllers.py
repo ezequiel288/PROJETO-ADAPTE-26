@@ -85,6 +85,33 @@ def create_user():
     return jsonify(user=_services()["users"].create(request.get_json(silent=True))), 201
 
 
+@api.put("/users/<user_id>/proesp-profile")
+@require_roles("admin")
+def update_student_proesp_profile(user_id):
+    return jsonify(
+        user=_services()["users"].update_student_profile(
+            user_id, request.get_json(silent=True)
+        )
+    )
+
+
+@api.put("/users/<user_id>")
+@require_roles("admin")
+def update_student(user_id):
+    return jsonify(
+        user=_services()["users"].update_student(
+            user_id, request.get_json(silent=True)
+        )
+    )
+
+
+@api.delete("/users/<user_id>")
+@require_roles("admin")
+def delete_student(user_id):
+    _services()["users"].delete_student(user_id)
+    return jsonify(message="Aluno apagado.")
+
+
 @api.get("/classes")
 @require_roles("teacher", "admin")
 def list_classes():
@@ -107,13 +134,57 @@ def list_evaluations():
     return jsonify(evaluations=records)
 
 
+@api.get("/evaluations/<assessment_id>")
+@require_roles("student", "teacher", "admin")
+def get_evaluation(assessment_id):
+    evaluation = _services()["evaluations"].find_for(
+        request.adapte_user, assessment_id
+    )
+    return jsonify(evaluation=evaluation)
+
+
 @api.post("/evaluations")
 @require_roles("teacher")
 def create_evaluation():
-    evaluation = _services()["evaluations"].create(
-        request.get_json(silent=True), request.adapte_user
-    )
+    data = request.get_json(silent=True)
+    if isinstance(data, dict) and "measurements" in data:
+        evaluation = _services()["evaluations"].create_many(
+            data, request.adapte_user
+        )
+        return jsonify(evaluation=evaluation, evaluations=[evaluation]), 201
+    evaluation = _services()["evaluations"].create(data, request.adapte_user)
     return jsonify(evaluation=evaluation), 201
+
+
+@api.put("/evaluations/<assessment_id>")
+@require_roles("teacher")
+def update_evaluation(assessment_id):
+    evaluation = _services()["evaluations"].update_many(
+        assessment_id,
+        request.get_json(silent=True),
+        request.adapte_user,
+    )
+    return jsonify(evaluation=evaluation)
+
+
+@api.post("/evaluations/<assessment_id>/publish")
+@require_roles("teacher")
+def publish_evaluation(assessment_id):
+    evaluation = _services()["evaluations"].publish(
+        assessment_id,
+        request.adapte_user,
+    )
+    return jsonify(evaluation=evaluation)
+
+
+@api.delete("/evaluations/<assessment_id>")
+@require_roles("teacher")
+def delete_evaluation(assessment_id):
+    _services()["evaluations"].delete(
+        assessment_id,
+        request.adapte_user,
+    )
+    return jsonify(message="Avaliação apagada.")
 
 
 @api.get("/dashboard")
@@ -158,17 +229,32 @@ def export_report():
     output = io.StringIO()
     writer = csv.writer(output)
     writer.writerow(
-        ["Aluno", "Turma", "Avaliação", "Data", "Resultado", "Unidade", "Status", "Observações"]
+        [
+            "Aluno",
+            "Turma",
+            "Professor",
+            "Avaliação",
+            "Data",
+            "Quantidade de indicadores",
+            "Resultados",
+            "Status",
+            "Observações",
+        ]
     )
     for record in result["evaluations"]:
+        measurements = "; ".join(
+            f'{item["evaluation_type"]}: {item["result"]} {item["unit"]}'.strip()
+            for item in record["measurements"]
+        )
         writer.writerow(
             [
                 reports.safe_csv_text(record["student_name"]),
                 reports.safe_csv_text(record["class_name"]),
+                reports.safe_csv_text(record["teacher_name"]),
                 reports.safe_csv_text(record["evaluation_type"]),
                 record["evaluation_date"],
-                record["result"],
-                reports.safe_csv_text(record["unit"]),
+                record["measurement_count"],
+                reports.safe_csv_text(measurements),
                 record["status"],
                 reports.safe_csv_text(record["observations"]),
             ]

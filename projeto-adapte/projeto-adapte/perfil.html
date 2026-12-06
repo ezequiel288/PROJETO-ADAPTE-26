@@ -10,9 +10,34 @@
 
 </style></head>
 <body>
-<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">🦎</span><span>projeto<span class="green">adapte</span></span></a><div class="top-actions"><span class="user-mini"><span class="avatar">A</span><div><strong>Alex Silva</strong><small>Aluno</small></div></span></div></header>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">🦎</span><span>projeto<span class="green">adapte</span></span></a><div class="top-actions"><span class="user-mini"><span class="avatar">A</span><div><strong>Aluno</strong><small>Aluno</small></div></span></div></header>
 <div class="app"><aside class="sidebar"><div class="side-label">MENU PRINCIPAL</div><a class="nav-link" href="aluno.html"><span>⌂</span>Visão geral</a><a class="nav-link" href="aluno-avaliacoes.html"><span>▤</span>Minhas avaliações</a><a class="nav-link" href="aluno-historico.html"><span>◷</span>Meu histórico</a><a class="nav-link active" href="perfil.html"><span>◎</span>Meu perfil</a><div class="side-bottom"><a class="nav-link" href="index.html">↩ Voltar ao início</a></div></aside>
-<main class="main"><div class="welcome"><div><div class="eyebrow">ALUNO • PROJETO ADAPTE</div><h1>Meu perfil</h1><p>Confira as informações vinculadas à sua conta.</p></div></div><div class="grid page-grid"><div class="card"><div class="section-head"><h2>Dados pessoais</h2><span class="status info">Perfil demonstrativo</span></div><div class="person" style="margin-bottom:22px"><div class="avatar" style="width:55px;height:55px;font-size:17px">AS</div><div><strong>Alex Silva</strong><small>Aluno • Turma 2º A</small></div></div><div class="form-grid"><div class="field"><label>NOME COMPLETO</label><input value="Alex Silva" readonly></div><div class="field"><label>TURMA</label><input value="2º ano A" readonly></div><div class="field"><label>E-MAIL</label><input value="aluno@exemplo.com" readonly></div><div class="field"><label>MATRÍCULA</label><input value="2026-001" readonly></div></div></div><div class="card"><div class="section-head"><h2>Informações da conta</h2></div><div class="notice">🔒 Seus dados devem ser acessados apenas por pessoas autorizadas pela instituição.</div><p style="font-size:12px;color:var(--muted);line-height:1.8;margin-top:18px">Para atualizar seus dados pessoais ou solicitar correções, procure a equipe responsável pela plataforma na sua escola.</p></div></div></main></div>
+<main class="main">
+  <div class="welcome"><div><div class="eyebrow">ALUNO • PROJETO ADAPTE</div><h1>Meu perfil</h1><p>Confira as informações vinculadas à sua conta.</p></div></div>
+  <div class="grid page-grid">
+    <div class="card">
+      <div class="section-head"><h2>Dados pessoais</h2><span class="status info">Perfil pessoal</span></div>
+      <div class="person" style="margin-bottom:22px">
+        <div class="avatar" id="studentProfileAvatar" style="width:55px;height:55px;font-size:17px">A</div>
+        <div><strong id="studentProfileDisplayName">Carregando perfil...</strong><small id="studentProfileSummary">Aluno</small></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label for="studentProfileNameInput">NOME COMPLETO</label><input id="studentProfileNameInput" value="Carregando..." readonly></div>
+        <div class="field"><label for="studentProfileClassInput">TURMA</label><input id="studentProfileClassInput" value="Carregando..." readonly></div>
+        <div class="field"><label for="studentProfileEmailInput">E-MAIL</label><input id="studentProfileEmailInput" value="Carregando..." readonly></div>
+        <div class="field"><label for="studentProfileRegistrationInput">MATRÍCULA</label><input id="studentProfileRegistrationInput" value="Carregando..." readonly></div>
+        <div class="field"><label for="studentProfileBirthDateInput">DATA DE NASCIMENTO</label><input id="studentProfileBirthDateInput" value="Carregando..." readonly></div>
+        <div class="field"><label for="studentProfileAgeInput">IDADE ATUAL</label><input id="studentProfileAgeInput" value="Carregando..." readonly></div>
+        <div class="field"><label for="studentProfileSexInput">SEXO DE REFERÊNCIA PROESP</label><input id="studentProfileSexInput" value="Carregando..." readonly></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-head"><h2>Informações da conta</h2></div>
+      <div class="notice">🔒 Seus dados devem ser acessados apenas por pessoas autorizadas pela instituição.</div>
+      <p style="font-size:12px;color:var(--muted);line-height:1.8;margin-top:18px">Para atualizar seus dados pessoais ou solicitar correções, procure a equipe responsável pela plataforma na sua escola.</p>
+    </div>
+  </div>
+</main></div>
 <footer class="footer"><span>© 2026 Projeto Adapte</span><span>Adapte-se. Evolua.</span></footer>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{

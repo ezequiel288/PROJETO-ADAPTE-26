@@ -24,14 +24,29 @@ from backend.presentation.controllers import register_controllers
 from backend.presentation.views import views
 
 
+def _environment_flag(name, default=False):
+    value = os.environ.get(name)
+    if value is None:
+        return default
+
+    normalized = value.strip().lower()
+    if normalized in {"1", "true", "yes", "on"}:
+        return True
+    if normalized in {"0", "false", "no", "off"}:
+        return False
+    raise ValueError(f"{name} must be a boolean value.")
+
+
 def create_app(test_config=None):
     app = Flask(__name__, static_folder=None)
     app.config.update(
         SECRET_KEY=os.environ.get("ADAPTE_SECRET_KEY") or secrets.token_hex(32),
-        DATABASE=str(Path(__file__).resolve().parent / "instance" / "adapte.sqlite3"),
-        SEED_DEMO_DATA=True,
+        DATABASE=os.environ.get("ADAPTE_DATABASE")
+        or str(Path(__file__).resolve().parent / "instance" / "adapte.sqlite3"),
+        SEED_DEMO_DATA=_environment_flag("ADAPTE_SEED_DEMO_DATA", True),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_SECURE=_environment_flag("ADAPTE_HTTPS_ONLY", False),
         MAX_CONTENT_LENGTH=1024 * 1024,
     )
     if test_config:

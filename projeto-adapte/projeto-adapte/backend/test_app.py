@@ -1,7 +1,9 @@
+import os
 import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from backend.app import create_app
 from backend.data.database import Database
@@ -36,6 +38,29 @@ class BackendApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json["user"]["role"], "teacher")
         self.assertEqual(self.client.get("/api/me").status_code, 200)
+
+    def test_deployment_environment_configures_database_seed_and_secure_cookie(self):
+        database_path = Path(self.temporary_directory.name) / "deployment.sqlite3"
+        with patch.dict(
+            os.environ,
+            {
+                "ADAPTE_DATABASE": str(database_path),
+                "ADAPTE_SECRET_KEY": "deployment-test-secret",
+                "ADAPTE_SEED_DEMO_DATA": "false",
+                "ADAPTE_HTTPS_ONLY": "true",
+            },
+        ):
+            app = create_app({"TESTING": True})
+
+        self.assertEqual(app.config["DATABASE"], str(database_path))
+        self.assertEqual(app.config["SECRET_KEY"], "deployment-test-secret")
+        self.assertFalse(app.config["SEED_DEMO_DATA"])
+        self.assertTrue(app.config["SESSION_COOKIE_SECURE"])
+        with app.extensions["adapte_database"].connect() as connection:
+            user_count = connection.execute(
+                "SELECT COUNT(*) AS count FROM users"
+            ).fetchone()["count"]
+        self.assertEqual(user_count, 0)
 
     def test_demo_student_is_added_to_existing_database(self):
         database = self.app.extensions["adapte_database"]

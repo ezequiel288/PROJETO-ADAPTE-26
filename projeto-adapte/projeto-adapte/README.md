@@ -46,6 +46,26 @@ Para validar a API:
 python -m unittest backend.test_app
 ```
 
+## Deploy de demonstração no Render
+
+O arquivo `../../render.yaml` configura um serviço web no plano gratuito do
+Render para demonstração. Ele instala as dependências, inicia o Flask com
+Gunicorn, gera uma chave de sessão e carrega somente os dados fictícios já
+incluídos no projeto.
+
+1. Envie o repositório ao GitHub. Não inclua o arquivo SQLite nem dados reais;
+   `backend\instance\` já está ignorado pelo Git.
+2. No Render, escolha **New > Blueprint**, conecte o repositório e selecione o
+   `render.yaml` na raiz.
+3. Aguarde o deploy e abra o endereço público gerado pelo Render.
+
+Esse perfil é apenas para demonstração: o plano gratuito usa armazenamento
+temporário, então usuários, avaliações e outras alterações podem ser perdidos
+em reinicializações ou novos deploys. Não use dados reais de alunos nele.
+Para produção, configure armazenamento persistente ou um banco gerenciado,
+desative os dados de demonstração e revise os requisitos de privacidade antes
+de publicar.
+
 ## Contas iniciais de demonstração
 
 O banco vazio é preenchido com contas e dados de exemplo:

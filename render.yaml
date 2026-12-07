@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: projeto-adapte-demo
+    runtime: python
+    plan: free
+    rootDir: projeto-adapte/projeto-adapte
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT backend.app:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADAPTE_SECRET_KEY
+        generateValue: true
+      - key: ADAPTE_SEED_DEMO_DATA
+        value: "true"
+      - key: ADAPTE_HTTPS_ONLY
+        value: "true"

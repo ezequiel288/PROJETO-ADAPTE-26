@@ -51,7 +51,9 @@ python -m unittest backend.test_app
 O arquivo `../../render.yaml` configura um serviço web no plano gratuito do
 Render para demonstração. Ele instala as dependências, inicia o Flask com
 Gunicorn, gera uma chave de sessão e usa o banco fictício
-`backend\data\render_demo.sqlite3`.
+`backend\data\render_demo.sqlite3`. O app também detecta o ambiente Render:
+se as variáveis do Blueprint não estiverem configuradas, usa esse snapshot,
+não cria contas de exemplo adicionais e ativa cookies seguros por HTTPS.
 
 1. Envie o repositório ao GitHub. Não inclua o banco local de dados reais;
    `backend\instance\` já está ignorado pelo Git. O snapshot fictício

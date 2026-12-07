@@ -40,6 +40,7 @@ def _environment_flag(name, default=False):
 def create_app(test_config=None):
     app = Flask(__name__, static_folder=None)
     backend_directory = Path(__file__).resolve().parent
+    is_render = os.environ.get("RENDER", "").strip().lower() == "true"
     configured_database = os.environ.get("ADAPTE_DATABASE")
     if configured_database:
         configured_database_path = Path(configured_database)
@@ -47,14 +48,18 @@ def create_app(test_config=None):
             configured_database_path = backend_directory / configured_database_path
         configured_database = str(configured_database_path.resolve())
 
+    default_database = (
+        backend_directory / "data" / "render_demo.sqlite3"
+        if is_render
+        else backend_directory / "instance" / "adapte.sqlite3"
+    )
     app.config.update(
         SECRET_KEY=os.environ.get("ADAPTE_SECRET_KEY") or secrets.token_hex(32),
-        DATABASE=configured_database
-        or str(backend_directory / "instance" / "adapte.sqlite3"),
-        SEED_DEMO_DATA=_environment_flag("ADAPTE_SEED_DEMO_DATA", True),
+        DATABASE=configured_database or str(default_database),
+        SEED_DEMO_DATA=_environment_flag("ADAPTE_SEED_DEMO_DATA", not is_render),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
-        SESSION_COOKIE_SECURE=_environment_flag("ADAPTE_HTTPS_ONLY", False),
+        SESSION_COOKIE_SECURE=_environment_flag("ADAPTE_HTTPS_ONLY", is_render),
         MAX_CONTENT_LENGTH=1024 * 1024,
     )
     if test_config:

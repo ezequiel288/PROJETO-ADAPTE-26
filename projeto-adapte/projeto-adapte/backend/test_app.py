@@ -65,6 +65,19 @@ class BackendApiTests(unittest.TestCase):
             ).fetchone()["count"]
         self.assertEqual(user_count, 0)
 
+    def test_render_defaults_to_snapshot_without_seeding_and_uses_secure_cookie(self):
+        with patch.dict(os.environ, {"RENDER": "true"}, clear=True):
+            with patch.object(Database, "initialize") as initialize:
+                app = create_app({"TESTING": True})
+
+        expected_database = (
+            Path(__file__).resolve().parent / "data" / "render_demo.sqlite3"
+        )
+        self.assertEqual(app.config["DATABASE"], str(expected_database))
+        self.assertFalse(app.config["SEED_DEMO_DATA"])
+        self.assertTrue(app.config["SESSION_COOKIE_SECURE"])
+        initialize.assert_called_once_with(False)
+
     def test_demo_student_is_added_to_existing_database(self):
         database = self.app.extensions["adapte_database"]
         with database.connect() as connection:

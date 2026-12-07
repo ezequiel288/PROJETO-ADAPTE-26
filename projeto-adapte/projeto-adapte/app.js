@@ -702,7 +702,9 @@ function getOverallHealthAssessment(measurements = [], student, evaluationDate) 
       getMeasurementAssessment(measurement, measurements, student, evaluationDate))
     .filter((assessment) => assessment && typeof assessment.healthy === 'boolean');
   if (!classified.length) return null;
-  return { healthy: classified.every((assessment) => assessment.healthy) };
+  const healthyCount = classified.filter((assessment) => assessment.healthy).length;
+  const riskCount = classified.length - healthyCount;
+  return { healthy: riskCount <= healthyCount };
 }
 
 function setStats(values) {
@@ -2009,7 +2011,7 @@ function initializePageActions() {
               <div><strong>Resultado geral</strong><span>${overallAssessment ? bmiStatusMarkup(overallAssessment) : 'Sem resultados classificáveis'}</span></div>
               <div><strong>Classificação pelo IMC</strong><span>${bmiAssessment ? `${bmiAssessment.healthy === null ? '' : `${bmiAssessment.healthy ? 'Zona saudável' : 'Zona de risco'} — `}${bmiAssessment.value.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} kg/m²` : 'Não calculado'}</span></div>
               <div class="full"><strong>Observações do avaliador</strong><span>${escapeHtml(evaluation.observations || 'Sem observações.')}</span></div>
-              <div class="full"><strong>Referência</strong><span>O resultado geral fica em risco se algum indicador classificável estiver em risco; os indicadores sem dados suficientes não entram no resumo. IMC = peso/altura²; cintura é avaliada pela RCE. Para indicadores sem faixa oficial disponível, usam-se limites aproximados por idade/sexo; são apenas indicativos, não diagnóstico clínico. Salto e agilidade são testes de desempenho. Consulte um profissional para interpretar os resultados.</span></div>
+              <div class="full"><strong>Referência</strong><span>O resultado geral fica em risco somente quando há mais indicadores classificáveis em risco do que saudáveis; em caso de empate, fica saudável. Indicadores sem dados suficientes não entram no resumo. IMC = peso/altura²; cintura é avaliada pela RCE. Para indicadores sem faixa oficial disponível, usam-se limites aproximados por idade/sexo; são apenas indicativos, não diagnóstico clínico. Salto e agilidade são testes de desempenho. Consulte um profissional para interpretar os resultados.</span></div>
             </section>
             <table class="evaluation-pdf-table">
               <thead><tr><th>Indicador avaliado</th><th>Resultado</th><th>Unidade</th><th>Classificação</th></tr></thead>
@@ -2118,7 +2120,7 @@ async function initializeBackendIntegration() {
   if (document.getElementById('evaluationForm')) {
     const notice = document.getElementById('evaluationInfoNotice');
     if (notice) {
-      notice.textContent = 'Cada indicador é classificado em tempo real como “Zona saudável” ou “Zona de risco”. O resultado geral provisório fica em risco se algum indicador classificável estiver em risco. O IMC usa PROESP-Br 2021 dos 6 aos 17 anos e a faixa adulta a partir dos 18; outras faixas aproximadas são indicativas, não um diagnóstico.';
+      notice.textContent = 'Cada indicador é classificado em tempo real como “Zona saudável” ou “Zona de risco”. O resultado geral provisório fica em risco somente quando há mais indicadores classificáveis em risco do que saudáveis; em caso de empate, fica saudável. O IMC usa PROESP-Br 2021 dos 6 aos 17 anos e a faixa adulta a partir dos 18; outras faixas aproximadas são indicativas, não um diagnóstico.';
     }
   }
   try {

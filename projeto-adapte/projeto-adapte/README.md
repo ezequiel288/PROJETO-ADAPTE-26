@@ -120,9 +120,9 @@ As classificações visíveis nos relatórios são resumidas estritamente em
 fica como “—”. Quando há corte publicado aplicável, o sistema usa a referência
 correspondente. Para medidas sem faixa oficial adequada, usa aproximações
 internas solicitadas para facilitar a leitura; elas não são diagnóstico clínico.
-O resultado geral é “Zona de risco” se qualquer indicador classificável estiver
-em risco; caso contrário, é “Zona saudável” quando houver ao menos um indicador
-classificável. Indicadores sem dados suficientes não entram nesse resumo.
+O resultado geral é “Zona de risco” somente quando há mais indicadores
+classificáveis em risco do que saudáveis; em caso de empate, é “Zona saudável”.
+Indicadores sem dados suficientes não entram nesse resumo.
 Na tela “Nova avaliação”, cada resultado recebe essa zona em tempo real e o
 resumo geral é provisório até salvar a avaliação.
 

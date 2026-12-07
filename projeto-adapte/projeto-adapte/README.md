@@ -50,20 +50,22 @@ python -m unittest backend.test_app
 
 O arquivo `../../render.yaml` configura um serviço web no plano gratuito do
 Render para demonstração. Ele instala as dependências, inicia o Flask com
-Gunicorn, gera uma chave de sessão e carrega somente os dados fictícios já
-incluídos no projeto.
+Gunicorn, gera uma chave de sessão e usa o banco fictício
+`backend\data\render_demo.sqlite3`.
 
-1. Envie o repositório ao GitHub. Não inclua o arquivo SQLite nem dados reais;
-   `backend\instance\` já está ignorado pelo Git.
+1. Envie o repositório ao GitHub. Não inclua o banco local de dados reais;
+   `backend\instance\` já está ignorado pelo Git. O snapshot fictício
+   `backend\data\render_demo.sqlite3` é incluído para iniciar a demonstração.
 2. No Render, escolha **New > Blueprint**, conecte o repositório e selecione o
    `render.yaml` na raiz.
 3. Aguarde o deploy e abra o endereço público gerado pelo Render.
 
-Esse perfil é apenas para demonstração: o plano gratuito usa armazenamento
-temporário, então usuários, avaliações e outras alterações podem ser perdidos
-em reinicializações ou novos deploys. Não use dados reais de alunos nele.
-Para produção, configure armazenamento persistente ou um banco gerenciado,
-desative os dados de demonstração e revise os requisitos de privacidade antes
+Esse perfil é apenas para demonstração: o banco incluído contém somente os
+registros fictícios confirmados para o teste. O plano gratuito usa
+armazenamento temporário, então alterações feitas no site podem ser perdidas
+em reinicializações ou novos deploys, quando o banco volta ao arquivo inicial.
+Não use dados reais de alunos nele. Para produção, configure armazenamento
+persistente ou um banco gerenciado e revise os requisitos de privacidade antes
 de publicar.
 
 ## Contas iniciais de demonstração

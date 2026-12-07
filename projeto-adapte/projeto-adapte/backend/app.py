@@ -39,10 +39,18 @@ def _environment_flag(name, default=False):
 
 def create_app(test_config=None):
     app = Flask(__name__, static_folder=None)
+    backend_directory = Path(__file__).resolve().parent
+    configured_database = os.environ.get("ADAPTE_DATABASE")
+    if configured_database:
+        configured_database_path = Path(configured_database)
+        if not configured_database_path.is_absolute():
+            configured_database_path = backend_directory / configured_database_path
+        configured_database = str(configured_database_path.resolve())
+
     app.config.update(
         SECRET_KEY=os.environ.get("ADAPTE_SECRET_KEY") or secrets.token_hex(32),
-        DATABASE=os.environ.get("ADAPTE_DATABASE")
-        or str(Path(__file__).resolve().parent / "instance" / "adapte.sqlite3"),
+        DATABASE=configured_database
+        or str(backend_directory / "instance" / "adapte.sqlite3"),
         SEED_DEMO_DATA=_environment_flag("ADAPTE_SEED_DEMO_DATA", True),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",

@@ -41,10 +41,13 @@ class BackendApiTests(unittest.TestCase):
 
     def test_deployment_environment_configures_database_seed_and_secure_cookie(self):
         database_path = Path(self.temporary_directory.name) / "deployment.sqlite3"
+        relative_database_path = os.path.relpath(
+            database_path, Path(__file__).resolve().parent,
+        )
         with patch.dict(
             os.environ,
             {
-                "ADAPTE_DATABASE": str(database_path),
+                "ADAPTE_DATABASE": relative_database_path,
                 "ADAPTE_SECRET_KEY": "deployment-test-secret",
                 "ADAPTE_SEED_DEMO_DATA": "false",
                 "ADAPTE_HTTPS_ONLY": "true",
